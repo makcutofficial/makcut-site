@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เครื่องจักร — MAKCUT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<div id="gate"><div class="gate-box">
+  <h2>ทดลองระบบ</h2><p>กรุณาล็อกอินเพื่อเข้าใช้งาน</p>
+  <label>ชื่อผู้ใช้</label><input type="text" id="g-user" autocomplete="off" placeholder="ชื่อผู้ใช้">
+  <label>รหัสผ่าน</label><input type="password" id="g-pass" placeholder="รหัสผ่าน" onkeydown="if(event.key==='Enter')gateLogin()">
+  <button onclick="gateLogin()">เข้าสู่ระบบ</button>
+  <div class="gate-err" id="gate-err">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+</div></div>
+<div id="toast-container"></div>
+<header class="navbar">
+  <div class="container">
+    <a class="brand" href="01-index.html"><svg width="130" height="36" viewBox="0 0 148 40" fill="none">
+  <rect x="0" y="2" width="36" height="36" rx="4" fill="#2457FF"/>
+  <polygon class="logo-notch" points="10,2 18,15 26,2"/>
+  <text x="18" y="33" text-anchor="middle" font-family="'Kanit'" font-size="22" font-weight="900" letter-spacing="-1" fill="white">M</text>
+  <text class="logo-wordmark" x="46" y="30" font-family="'Kanit'" font-size="22" font-weight="900" letter-spacing="2">AKCUT</text>
+  <rect x="46" y="35" width="100" height="1.5" rx="1" fill="#2457FF" opacity="0.5"/>
+</svg></a>
+    <nav class="nav-links">
+      <a class="nav-link " href="01-index.html">🏠 หน้าแรก</a>
+      <a class="nav-link " href="02-services.html">🔧 บริการ</a>
+      <a class="nav-link " href="07-order.html">📋 สั่งงาน</a>
+      <a class="nav-link " href="08-track.html">🔍 ติดตาม</a>
+      <a class="nav-link " href="05-faq.html">❓ FAQ</a>
+      <a class="nav-link " href="06-contact.html">📞 ติดต่อ</a>
+    </nav>
+    <div class="navbar-controls">
+      <a class="nav-login-btn" href="09-login.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        เข้าสู่ระบบ
+      </a>
+      <div class="lang-toggle" onclick="toggleLang()">
+        <span id="lang-left" class="lang-active">TH</span>
+        <span class="lang-sep">/</span>
+        <span id="lang-right" class="lang-inactive">EN</span>
+      </div>
+      <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="container">
+    <p class="section-label">เครื่องจักร</p>
+    <h1 class="page-title">เครื่องจักรของเรา</h1>
+    <p class="page-sub">ข้อมูลจำเพาะและขีดความสามารถ</p>
+  </div>
+</section><main>
+<section style="padding:100px 24px;text-align:center;">
+  <div style="font-size:56px;margin-bottom:16px;">🔧</div>
+  <h2 style="font-size:24px;font-weight:800;margin-bottom:12px;">กำลังจัดทำข้อมูล</h2>
+  <p style="color:var(--text-muted);font-size:16px;max-width:400px;margin:0 auto 32px;">ข้อมูลเครื่องจักรและ spec จะอัปเดตเร็วๆ นี้</p>
+  <a href="07-order.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:14px 32px;border-radius:12px;font-weight:700;text-decoration:none;">📤 สั่งงานเลย</a>
+</section></main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">MAKCUT</div>
+        <p class="footer-desc">บริการงานสั่งทำวิศวกรรมครบวงจร<br>CNC Milling &amp; 3D Printing</p>
+      </div>
+      <div class="footer-col">
+        <h4>เมนู</h4>
+        <ul class="footer-links">
+          <li><a href="01-index.html">หน้าแรก</a></li>
+          <li><a href="02-services.html">บริการ</a></li>
+          <li><a href="07-order.html">สั่งงาน</a></li>
+          <li><a href="05-faq.html">FAQ</a></li>
+          <li><a href="06-contact.html">ติดต่อ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ติดต่อ</h4>
+        <p>Line: <strong>@makcut</strong><br>08x-xxx-xxxx<br>hello@makcut.com</p>
+        <p style="margin-top:8px;font-size:13px;color:var(--text-muted);">จันทร์–เสาร์ 09:00–18:00</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 MAKCUT. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">นโยบายความเป็นส่วนตัว</a>
+        <a href="#">ข้อกำหนดการใช้บริการ</a>
+      </div>
+    </div>
+  </div>
+</footer><script src="js/main.js"></script></body></html>

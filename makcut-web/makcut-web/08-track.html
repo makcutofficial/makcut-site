@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ติดตาม Order — MAKCUT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<div id="gate"><div class="gate-box">
+  <h2>ทดลองระบบ</h2><p>กรุณาล็อกอินเพื่อเข้าใช้งาน</p>
+  <label>ชื่อผู้ใช้</label><input type="text" id="g-user" autocomplete="off" placeholder="ชื่อผู้ใช้">
+  <label>รหัสผ่าน</label><input type="password" id="g-pass" placeholder="รหัสผ่าน" onkeydown="if(event.key==='Enter')gateLogin()">
+  <button onclick="gateLogin()">เข้าสู่ระบบ</button>
+  <div class="gate-err" id="gate-err">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+</div></div>
+<div id="toast-container"></div>
+<header class="navbar">
+  <div class="container">
+    <a class="brand" href="01-index.html"><svg width="130" height="36" viewBox="0 0 148 40" fill="none">
+  <rect x="0" y="2" width="36" height="36" rx="4" fill="#2457FF"/>
+  <polygon class="logo-notch" points="10,2 18,15 26,2"/>
+  <text x="18" y="33" text-anchor="middle" font-family="'Kanit'" font-size="22" font-weight="900" letter-spacing="-1" fill="white">M</text>
+  <text class="logo-wordmark" x="46" y="30" font-family="'Kanit'" font-size="22" font-weight="900" letter-spacing="2">AKCUT</text>
+  <rect x="46" y="35" width="100" height="1.5" rx="1" fill="#2457FF" opacity="0.5"/>
+</svg></a>
+    <nav class="nav-links">
+      <a class="nav-link " href="01-index.html">🏠 หน้าแรก</a>
+      <a class="nav-link " href="02-services.html">🔧 บริการ</a>
+      <a class="nav-link " href="07-order.html">📋 สั่งงาน</a>
+      <a class="nav-link active" href="08-track.html">🔍 ติดตาม</a>
+      <a class="nav-link " href="05-faq.html">❓ FAQ</a>
+      <a class="nav-link " href="06-contact.html">📞 ติดต่อ</a>
+    </nav>
+    <div class="navbar-controls">
+      <a class="nav-login-btn" href="09-login.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        เข้าสู่ระบบ
+      </a>
+      <div class="lang-toggle" onclick="toggleLang()">
+        <span id="lang-left" class="lang-active">TH</span>
+        <span class="lang-sep">/</span>
+        <span id="lang-right" class="lang-inactive">EN</span>
+      </div>
+      <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="container">
+    <p class="section-label">ติดตามงาน</p>
+    <h1 class="page-title">ตรวจสอบสถานะ Order</h1>
+    <p class="page-sub">ใส่รหัส Order หรือเบอร์โทรที่ใช้สั่งงาน</p>
+  </div>
+</section>
+<main>
+<section class="track-section">
+  <div class="container">
+    <div class="lookup-box">
+      <div class="lookup-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--text-muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="lookup-input" class="lookup-input" placeholder="MKC-20250001 หรือ 08x-xxx-xxxx" onkeydown="if(event.key==='Enter')lookupOrder()">
+        <button class="lookup-btn" onclick="lookupOrder()">ค้นหา</button>
+      </div>
+      <p class="lookup-hint">ทดสอบ: <strong>MKC-20250001</strong> หรือ <strong>MKC-20250002</strong></p>
+      <div id="lookup-result"></div>
+    </div>
+    <div class="status-legend"><h3>สถานะที่เป็นไปได้</h3><div class="status-legend-grid"><div class="legend-item"><span class="status-dot new"></span>รอตรวจสอบ</div><div class="legend-item"><span class="status-dot reviewing"></span>กำลังตรวจไฟล์</div><div class="legend-item"><span class="status-dot quoted"></span>ส่งใบเสนอราคา</div><div class="legend-item"><span class="status-dot confirmed"></span>ยืนยันงานแล้ว</div><div class="legend-item"><span class="status-dot production"></span>กำลังผลิต</div><div class="legend-item"><span class="status-dot ready"></span>พร้อมส่ง</div><div class="legend-item"><span class="status-dot delivered"></span>ส่งมอบแล้ว</div></div></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">MAKCUT</div>
+        <p class="footer-desc">บริการงานสั่งทำวิศวกรรมครบวงจร<br>CNC Milling &amp; 3D Printing</p>
+      </div>
+      <div class="footer-col">
+        <h4>เมนู</h4>
+        <ul class="footer-links">
+          <li><a href="01-index.html">หน้าแรก</a></li>
+          <li><a href="02-services.html">บริการ</a></li>
+          <li><a href="07-order.html">สั่งงาน</a></li>
+          <li><a href="05-faq.html">FAQ</a></li>
+          <li><a href="06-contact.html">ติดต่อ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ติดต่อ</h4>
+        <p>Line: <strong>@makcut</strong><br>08x-xxx-xxxx<br>hello@makcut.com</p>
+        <p style="margin-top:8px;font-size:13px;color:var(--text-muted);">จันทร์–เสาร์ 09:00–18:00</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 MAKCUT. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">นโยบายความเป็นส่วนตัว</a>
+        <a href="#">ข้อกำหนดการใช้บริการ</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<script>
+const MOCK={
+  'MKC-20250001':{id:'MKC-20250001',name:'คุณสมชาย ใจดี',service:'CNC Milling',status:'production',contact:'089-123-4567',items:[{name:'bracket_v3.step',material:'Al 6061',qty:4},{name:'housing_top.step',material:'Al 6061',qty:2}],timeline:[{done:true,label:'รับงาน',date:'10 พ.ค. 68'},{done:true,label:'ตรวจไฟล์',date:'10 พ.ค. 68'},{done:true,label:'ส่งใบเสนอราคา',date:'11 พ.ค. 68'},{done:true,label:'ยืนยันงาน',date:'12 พ.ค. 68'},{active:true,label:'กำลังผลิต',date:'13 พ.ค. 68'},{label:'พร้อมส่ง'},{label:'ส่งมอบแล้ว'}]},
+  'MKC-20250002':{id:'MKC-20250002',name:'คุณมานี รักเรียน',service:'3D Printing',status:'ready',contact:'062-456-7890',items:[{name:'prototype.stl',material:'PETG',qty:1}],timeline:[{done:true,label:'รับงาน'},{done:true,label:'ตรวจไฟล์'},{done:true,label:'ส่งใบเสนอราคา'},{done:true,label:'ยืนยันงาน'},{done:true,label:'กำลังผลิต'},{active:true,label:'พร้อมส่ง',date:'16 พ.ค. 68'},{label:'ส่งมอบแล้ว'}]}
+};
+const ST={production:{bg:'#fff0d4',color:'#8a4f00',label:'กำลังผลิต'},ready:{bg:'#d4edda',color:'#155724',label:'พร้อมส่ง'},new:{bg:'#fff3cd',color:'#856404',label:'รอตรวจสอบ'}};
+function lookupOrder(){
+  const q=document.getElementById('lookup-input').value.trim();
+  const res=document.getElementById('lookup-result');
+  if(!q){res.innerHTML='';return;}
+  let o=MOCK[q.toUpperCase()]||Object.values(MOCK).find(x=>x.contact.replace(/-/g,'')==q.replace(/-/g,''));
+  if(!o){res.innerHTML='<div style="text-align:center;padding:32px;color:var(--text-muted);background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-md);margin-top:12px;"><div style="font-size:32px;margin-bottom:8px;">🔍</div><div style="font-weight:700;">ไม่พบข้อมูล</div><div style="font-size:13px;">ตรวจสอบรหัสหรือติดต่อ <strong>@makcut</strong></div></div>';return;}
+  const st=ST[o.status]||{bg:'#e2e3e5',color:'#383d41',label:o.status};
+  res.innerHTML='<div class="result-card"><div class="result-header"><h3>'+o.name+'</h3><span class="result-id">'+o.id+'</span></div><div class="result-body"><div class="result-meta"><span style="font-size:13px;color:var(--text-muted);">'+o.service+'</span><span class="status-pill" style="background:'+st.bg+';color:'+st.color+';"><span class="status-dot-sm"></span>'+st.label+'</span></div><table class="items-table"><thead><tr><th>ไฟล์</th><th>วัสดุ</th><th>จำนวน</th></tr></thead><tbody>'+o.items.map(i=>'<tr><td>'+i.name+'</td><td>'+i.material+'</td><td style="text-align:center">'+i.qty+'</td></tr>').join('')+'</tbody></table><div style="margin-top:20px;">'+o.timeline.map((t,i)=>'<div class="tl-step"><div class="tl-left"><div class="tl-dot '+(t.done?'done':t.active?'active':'')+'>'+(t.done?'✓':t.active?'●':'')+'</div>'+(i<o.timeline.length-1?'<div class="tl-conn '+(t.done?'done':'')+'"></div>':'')+'</div><div class="tl-content"><div class="tl-label" style="color:'+(t.active?'#2457FF':t.done?'var(--text)':'var(--text-muted)')+'">'+t.label+'</div>'+(t.date?'<div class="tl-sub">'+t.date+'</div>':'')+'</div></div>').join('')+'</div><a class="result-cta" href="07-order.html">+ สั่งงานใหม่ →</a></div></div>';
+}
+</script></body></html>
